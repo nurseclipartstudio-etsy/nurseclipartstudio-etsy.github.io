@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://nurseclipartstudio-etsy.github.io/sitemap.xml
