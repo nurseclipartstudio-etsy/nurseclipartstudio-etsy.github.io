@@ -14,6 +14,31 @@
         .product-card img { width: 100%; height: auto; border-radius: 8px; }
         .product-card h2 { font-size: 1.1em; color: #1a365d; margin: 10px 0; }
         .product-card p { font-size: 0.9em; color: #666; }
+        .product-card.hidden { display: none; }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 40px 0 20px;
+        }
+        .pagination button {
+            background: #ffffff;
+            color: #1a365d;
+            border: 2px solid #d4af37;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .pagination button:hover,
+        .pagination button.active {
+            background: #f56400;
+            color: #ffffff;
+            border-color: #f56400;
+        }
     </style>
 </head>
 <body>
@@ -21,31 +46,31 @@
     <p>Premium digital clipart, patterns, and wall art for nurses and healthcare workers.</p>
     
     <div class="product-grid">
-                <a href="ekg-ecg-rhythm-strip-interpretation.html" class="product-card">
+        <a href="ekg-ecg-rhythm-strip-interpretation.html" class="product-card">
             <img src="https://i.etsystatic.com/69513490/r/il/7a8c3c/9059247360/il_1588xN.9059247360_gmc5.jpg" alt="EKG ECG Rhythm Strip Interpretation Cardiac Telemetry Workbook">
             <h2>EKG ECG Rhythm Strip Interpretation Cardiac Telemetry Workbook 66 Page Nursing Cheat Sheet ACLS PDF</h2>
             <p>View Product</p>
         </a>
         
-                <a href="iv-therapy-venipuncture-electrolyte.html" class="product-card">
+        <a href="iv-therapy-venipuncture-electrolyte.html" class="product-card">
             <img src="https://i.etsystatic.com/69513490/r/il/5a0e4a/9106906781/il_1588xN.9106906781_hdzm.jpg" alt="IV Therapy Venipuncture Electrolyte Imbalance Clinical Guide">
             <h2>IV Therapy Venipuncture Electrolyte Imbalance Clinical Guide 60 Page Nursing Cheat Sheet</h2>
             <p>View Product</p>
         </a>
         
-                <a href="nclex-rn-pharmacology-antidotes.html" class="product-card">
+        <a href="nclex-rn-pharmacology-antidotes.html" class="product-card">
             <img src="https://i.etsystatic.com/69513490/r/il/1dcc0f/9058864852/il_1588xN.9058864852_4l10.jpg" alt="NCLEX RN High Yield Pharmacology Antidotes Workbook">
             <h2>NCLEX RN High Yield Pharmacology Antidotes Workbook 80 Page Drug Suffixes Cheat Sheet</h2>
             <p>View Product</p>
         </a>
         
-                <a href="nursing-clinical-handover-sbar.html" class="product-card">
+        <a href="nursing-clinical-handover-sbar.html" class="product-card">
             <img src="https://i.etsystatic.com/69513490/r/il/3453d6/9058578404/il_1588xN.9058578404_7gln.jpg" alt="Nursing Clinical Handover SBAR Head To Toe Assessment Binder">
             <h2>Nursing Clinical Handover SBAR Head To Toe Assessment Binder 64 Page PDF</h2>
             <p>View Product</p>
         </a>
         
-                <a href="medical-math-iv-drip-rate-mastery.html" class="product-card">
+        <a href="medical-math-iv-drip-rate-mastery.html" class="product-card">
             <img src="https://i.etsystatic.com/69513490/r/il/adc268/9056751886/il_1588xN.9056751886_otbm.jpg" alt="Medical Math & IV Drip Rate Mastery Workbook">
             <h2>Medical Math & IV Drip Rate Mastery Workbook 72 Page Nursing Dosage PDF</h2>
             <p>View Product</p>
@@ -57,7 +82,7 @@
             <p>View Product</p>
         </a>
 
-                <a href="shift-work-sleep-protocol.html" class="product-card">
+        <a href="shift-work-sleep-protocol.html" class="product-card">
             <img src="https://i.etsystatic.com/69513490/r/il/005bac/9053451716/il_1588xN.9053451716_ta26.jpg" alt="Shift Work Sleep Protocol & Night-Shift Survival Guide">
             <h2>Shift Work Sleep Protocol & Night-Shift Survival Guide 68 Page PDF</h2>
             <p>View Product</p>
@@ -244,7 +269,59 @@
         </a>
     </div>
 
+    <div id="pagination" class="pagination"></div>
+
     <br><br>
     <a href="https://nurseclipartstudio.etsy.com/" target="_blank" style="background-color: #f56400; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 18px;">Visit My Etsy Shop</a>
+
+    <script>
+        const itemsPerPage = 50;
+        const cards = Array.from(document.querySelectorAll('.product-card'));
+        const totalPages = Math.ceil(cards.length / itemsPerPage);
+        let currentPage = 1;
+
+        function showPage(page) {
+            currentPage = page;
+            cards.forEach((card, index) => {
+                if (index >= (page - 1) * itemsPerPage && index < page * itemsPerPage) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            renderPagination();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            if (totalPages <= 1) return;
+
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.textContent = '‹';
+                prevBtn.onclick = () => showPage(currentPage - 1);
+                pagination.appendChild(prevBtn);
+            }
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = i;
+                if (i === currentPage) btn.classList.add('active');
+                btn.onclick = () => showPage(i);
+                pagination.appendChild(btn);
+            }
+
+            if (currentPage < totalPages) {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = '›';
+                nextBtn.onclick = () => showPage(currentPage + 1);
+                pagination.appendChild(nextBtn);
+            }
+        }
+
+        showPage(1);
+    </script>
 </body>
 </html>
